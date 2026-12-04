@@ -55,8 +55,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: 'https://bstem.vercel.app/logo.png',
-        width: 1024,
-        height: 559,
+        width: 800,
+        height: 800,
       },
     ],
     locale: 'en_GH',
