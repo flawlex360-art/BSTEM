@@ -1,239 +1,600 @@
 import { getDb } from '@/lib/db';
 import Link from 'next/link';
+import Image from 'next/image';
+import {
+  ArrowRight,
+  Sparkles,
+  CheckCircle2,
+  MapPin,
+  Calendar,
+  Users,
+  Cpu,
+  BookOpen,
+  Camera,
+  Quote,
+  Award,
+  History,
+  Mail,
+} from 'lucide-react';
 
 import HeroSlideshow from '@/components/HeroSlideshow';
 import CardSlideshow from '@/components/CardSlideshow';
-import InteractiveGallery from '@/components/InteractiveGallery';
 import GalleryMarquee from '@/components/GalleryMarquee';
+import ServiceIcon from '@/components/ServiceIcon';
+
+const GENERAL_LEADERSHIP_SLIDES = [
+  '/general-slide-1.jpg',
+  '/general-slide-2.jpg',
+  '/general-slide-3.jpg',
+  '/general-slide-4.jpg',
+  '/general-slide-5.jpg',
+  '/general-slide-6.jpg',
+  '/general-slide-7.jpg',
+  '/general-slide-8.jpg',
+  '/general-slide-9.jpg',
+];
+
+function getInitials(name: string): string {
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('');
+}
 
 export default async function Home() {
   const db = getDb();
-  
-  // Fetch dynamic content from CMS
-  const heroBlock = db.pageBlocks.find(b => b.pageSlug === 'home' && b.section === 'hero');
-  const aboutBlock = db.pageBlocks.find(b => b.pageSlug === 'home' && b.section === 'about');
-  
+
+  const heroBlock = db.pageBlocks.find((b) => b.pageSlug === 'home' && b.section === 'hero');
+  const aboutBlock = db.pageBlocks.find((b) => b.pageSlug === 'home' && b.section === 'about');
+
   const services = db.services.slice(0, 6);
   const projects = db.projects.slice(0, 3);
   const events = db.events.slice(0, 4);
   const gallery = db.gallery || [];
   const leadership = db.leadership || [];
-  const testimonials = db.testimonials;
+  const testimonials = db.testimonials || [];
+  const generalLeadersCount = db.generalStudentLeadership?.length || 0;
+  const stemSlides =
+    db.stemStudentLeadership && db.stemStudentLeadership.length > 0
+      ? db.stemStudentLeadership.map((s) => s.imageUrl)
+      : ['/event-placeholder.jpg'];
 
   return (
-    <div className="home-page animate-fade-in">
+    <div className="home-page">
       {/* Hero Section */}
       <HeroSlideshow>
-        <div className="hero-overlay"></div>
+        <div className="hero-overlay" />
         <div className="container hero-content">
+          <div className="hero-eyebrow">
+            <Sparkles size={14} />
+            <span>Kpando Anglican Basic School • Volta Region, Ghana</span>
+          </div>
           <h1>{heroBlock?.title || 'Empowering Learners Through STEM'}</h1>
-          <p className="hero-subtitle">{heroBlock?.subtitle || 'We bridge the digital divide by providing quality STEM education, mentorship, and innovation programs.'}</p>
+          <p className="hero-subtitle">
+            {heroBlock?.subtitle ||
+              'We bridge the digital divide by providing hands-on STEM education, practical engineering, mentorship, and innovation programs.'}
+          </p>
           <div className="hero-actions">
-            <Link href="/about" className="btn btn-primary">Get Started</Link>
-            <Link href="/contact" className="btn btn-secondary" style={{ borderColor: 'white', color: 'white' }}>Contact Us</Link>
+            <Link href="/about" className="btn btn-primary">
+              <span>Explore Our Mission</span>
+              <ArrowRight size={17} />
+            </Link>
+            <Link href="/contact" className="btn btn-ghost-light">
+              <span>Contact Us</span>
+            </Link>
           </div>
         </div>
       </HeroSlideshow>
 
+      {/* Impact Stats Strip */}
+      <div className="container stats-strip-wrapper">
+        <div className="stats-strip">
+          <div className="stat-item">
+            <div className="stat-icon">
+              <BookOpen size={20} />
+            </div>
+            <div>
+              <div className="stat-value">Basic 7–9</div>
+              <div className="stat-label">Active JHS Learners</div>
+            </div>
+          </div>
+
+          <div className="stat-item">
+            <div className="stat-icon">
+              <Cpu size={20} />
+            </div>
+            <div>
+              <div className="stat-value">4+ Fields</div>
+              <div className="stat-label">Robotics, Physics &amp; Code</div>
+            </div>
+          </div>
+
+          <div className="stat-item">
+            <div className="stat-icon">
+              <Users size={20} />
+            </div>
+            <div>
+              <div className="stat-value">{generalLeadersCount} Prefects</div>
+              <div className="stat-label">Student Leadership</div>
+            </div>
+          </div>
+
+          <div className="stat-item">
+            <div className="stat-icon">
+              <Camera size={20} />
+            </div>
+            <div>
+              <div className="stat-value">{gallery.length}+ Photos</div>
+              <div className="stat-label">Labs &amp; Excursions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* About Section */}
-      <section className="bg-white" style={{ paddingTop: '5rem', paddingBottom: '2rem' }}>
+      <section className="section bg-white">
         <div className="container about-grid">
           <div className="about-text">
-            <h5>About Us</h5>
+            <span className="section-eyebrow">About Us</span>
             <h2>{aboutBlock?.title || 'Building the Next Generation of Innovators'}</h2>
-            <p>{aboutBlock?.content || 'Kpando Anglican STEM Club is a youth-driven, impact-focused organization advancing digital equity, STEM education, and innovation leadership.'}</p>
-            <Link href="/about" className="btn btn-primary mt-4">Learn More</Link>
+            <p className="text-muted" style={{ fontSize: '1.08rem', lineHeight: 1.75, marginBottom: '1.5rem' }}>
+              {aboutBlock?.content ||
+                'Kpando Anglican STEM Club is a youth-driven, impact-focused organization advancing digital equity, hands-on STEM education, and innovation leadership across our school and community.'}
+            </p>
+
+            <ul
+              style={{
+                listStyle: 'none',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.75rem',
+                marginBottom: '2rem',
+              }}
+            >
+              {[
+                'Practical breadboard circuitry, electronics, and DIY engineering',
+                'Upcycling everyday materials into working scientific prototypes',
+                'Annual Science Fun Day exhibitions & educational field excursions',
+              ].map((item) => (
+                <li
+                  key={item}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '0.65rem',
+                    fontSize: '0.98rem',
+                    fontWeight: 500,
+                  }}
+                >
+                  <CheckCircle2
+                    size={19}
+                    style={{ color: 'var(--primary)', flexShrink: 0, marginTop: '3px' }}
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap' }}>
+              <Link href="/about" className="btn btn-primary">
+                <span>Learn More</span>
+                <ArrowRight size={16} />
+              </Link>
+              <Link href="/projects" className="btn btn-secondary">
+                <span>See Projects</span>
+              </Link>
+            </div>
           </div>
-          <div className="about-image">
-            <img src={aboutBlock?.imageUrl || '/default-about.jpg'} alt="About Us" className="rounded-image" />
+
+          <div className="about-media-frame">
+            <img
+              src={aboutBlock?.imageUrl || '/default-about.jpg'}
+              alt="Kpando Anglican STEM Club students collaborating on a circuit experiment"
+              className="about-media-img"
+            />
+            <div className="about-floating-tag">
+              <MapPin size={15} style={{ color: '#5eead4' }} />
+              <span>Kpando, Volta Region, Ghana</span>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Services / What We Do */}
-      <section className="bg-light" style={{ padding: '2rem 0' }}>
+      <section className="section bg-light">
         <div className="container">
-          <div className="section-header center" style={{ marginBottom: '1.5rem' }}>
-            <h2>What We Do</h2>
-            <p style={{ margin: 0 }}>We are always here to serve you with awesome services</p>
+          <div className="section-header center">
+            <span className="section-eyebrow">What We Do</span>
+            <h2>Hands-On Programs That Spark Curiosity</h2>
+            <p>
+              Moving beyond textbook theory to cultivate confident problem-solvers, creators, and educators.
+            </p>
           </div>
-          <div className="services-grid" style={{ gap: '1.25rem', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}>
-            {services.length > 0 ? services.map(service => (
-              <div key={service.id} className="card service-card" style={{ padding: '1.25rem' }}>
-                <div className="service-icon" style={{ fontSize: '2rem', margin: '0 0 0.5rem 0' }}>{service.icon || '🚀'}</div>
-                <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>{service.title}</h3>
-                <p style={{ fontSize: '0.9rem', margin: 0 }}>{service.description}</p>
-              </div>
-            )) : (
-              <p>No services found. Add some in the admin panel.</p>
+
+          <div className="services-grid">
+            {services.length > 0 ? (
+              services.map((service) => (
+                <div key={service.id} className="card service-card">
+                  <div className="icon-badge">
+                    <ServiceIcon title={service.title} icon={service.icon} size={24} />
+                  </div>
+                  <h3>{service.title}</h3>
+                  <p className="text-muted" style={{ fontSize: '0.97rem', flex: 1 }}>
+                    {service.description}
+                  </p>
+                  <Link
+                    href="/services"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      marginTop: '1.25rem',
+                      fontFamily: 'var(--font-heading)',
+                      fontSize: '0.9rem',
+                      fontWeight: 600,
+                      color: 'var(--primary)',
+                    }}
+                  >
+                    <span>Explore program</span>
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
+              ))
+            ) : (
+              <p className="center text-muted">No services listed yet.</p>
             )}
           </div>
         </div>
       </section>
 
       {/* Projects */}
-      <section className="bg-white" style={{ paddingTop: '2rem', paddingBottom: '5rem' }}>
+      <section className="section bg-white">
         <div className="container">
-          <div className="section-header">
-            <h2>Our Projects</h2>
-            <p>See what we have done so far</p>
+          <div className="section-header-row">
+            <div>
+              <span className="section-eyebrow">Student Innovation</span>
+              <h2 style={{ marginBottom: 0 }}>Featured Projects</h2>
+              <p>Real-world experiments, builds, and educator initiatives led by our club.</p>
+            </div>
+            <Link href="/projects" className="btn btn-secondary">
+              <span>View All Projects ({db.projects.length})</span>
+              <ArrowRight size={16} />
+            </Link>
           </div>
+
           <div className="projects-grid">
-            {projects.map(project => (
-              <div key={project.id} className="card project-card">
-                {project.imageUrls && project.imageUrls.length > 0 ? (
-                  <CardSlideshow 
-                    images={project.imageUrls} 
-                    alt={project.title} 
-                    style={{ width: 'calc(100% + 3rem)', height: '200px', margin: '-1.5rem -1.5rem 1.5rem -1.5rem', borderRadius: 'var(--radius-md) var(--radius-md) 0 0' }}
-                  />
-                ) : (
-                  project.imageUrl && <img src={project.imageUrl} alt={project.title} className="project-image" />
-                )}
-                <div className="project-content">
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
+            {projects.map((project) => (
+              <article key={project.id} className="card project-card">
+                <div className="project-media">
+                  {project.imageUrls && project.imageUrls.length > 0 ? (
+                    <CardSlideshow
+                      images={project.imageUrls}
+                      alt={project.title}
+                      showDots
+                      style={{ width: '100%', height: '100%' }}
+                    />
+                  ) : (
+                    project.imageUrl && (
+                      <img src={project.imageUrl} alt={project.title} className="project-image" />
+                    )
+                  )}
+                  {project.date && (
+                    <span
+                      style={{
+                        position: 'absolute',
+                        top: '0.85rem',
+                        left: '0.85rem',
+                        zIndex: 2,
+                        background: 'rgba(6, 28, 29, 0.78)',
+                        color: '#ccfbf1',
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        padding: '0.28rem 0.7rem',
+                        borderRadius: '9999px',
+                        border: '1px solid rgba(255,255,255,0.18)',
+                      }}
+                    >
+                      {project.date}
+                    </span>
+                  )}
                 </div>
-              </div>
+
+                <div className="project-body">
+                  <h3>{project.title}</h3>
+                  <p className="text-muted" style={{ fontSize: '0.96rem', margin: 0 }}>
+                    {project.description}
+                  </p>
+                </div>
+              </article>
             ))}
-          </div>
-          <div className="center mt-4">
-            <Link href="/projects" className="btn btn-secondary">View All Projects</Link>
           </div>
         </div>
       </section>
 
-      {/* Events */}
-      <section className="bg-dark text-white" style={{ padding: '3rem 0' }}>
-        <div className="container">
-          <div className="section-header center" style={{ marginBottom: '2rem' }}>
-            <h2 style={{color: 'white'}}>Upcoming Events</h2>
+      {/* Upcoming Events (Deep Institutional Teal Band) */}
+      <section className="section bg-dark text-white" style={{ position: 'relative', overflow: 'hidden' }}>
+        <div className="page-header-pattern" />
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
+          <div className="section-header-row">
+            <div>
+              <span className="section-eyebrow section-eyebrow-dark">Field Trips &amp; Gatherings</span>
+              <h2 style={{ color: '#ffffff', marginBottom: 0 }}>Upcoming Events</h2>
+              <p style={{ color: 'rgba(224, 242, 241, 0.8)' }}>
+                Educational excursions connecting classroom science to industry and nature.
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <Link href="/events" className="btn btn-accent btn-sm">
+                <Calendar size={15} />
+                <span>Upcoming Events</span>
+              </Link>
+              <Link href="/events/past" className="btn btn-ghost-light btn-sm">
+                <History size={15} />
+                <span>Past Excursions</span>
+              </Link>
+            </div>
           </div>
+
           <div className="events-list">
-            {events.map(event => (
-              <div key={event.id} className="event-item card" style={{color: 'var(--foreground)'}}>
-                
-                {/* Event Image or Slideshow */}
+            {events.map((event) => (
+              <article key={event.id} className="event-item event-card-dark">
                 {(event.imageUrl || (event.imageUrls && event.imageUrls.length > 0)) && (
-                  <div className="event-image-container" style={{ width: '150px', height: '120px', flexShrink: 0, borderRadius: 'var(--radius-md)', overflow: 'hidden' }}>
+                  <div
+                    style={{
+                      width: '210px',
+                      height: '148px',
+                      flexShrink: 0,
+                      borderRadius: 'var(--radius-md)',
+                      overflow: 'hidden',
+                      border: '1px solid rgba(255,255,255,0.14)',
+                    }}
+                  >
                     {event.imageUrls && event.imageUrls.length > 0 ? (
-                      <CardSlideshow 
-                        images={event.imageUrls} 
-                        alt={event.title} 
+                      <CardSlideshow
+                        images={event.imageUrls}
+                        alt={event.title}
                         style={{ width: '100%', height: '100%' }}
                       />
                     ) : (
-                      <img src={event.imageUrl} alt={event.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                      <img
+                        src={event.imageUrl}
+                        alt={event.title}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
                     )}
                   </div>
                 )}
-                
-                <div className="event-date">
-                  <strong>{event.date || 'TBD'}</strong>
+
+                <div style={{ flex: 1 }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      gap: '0.85rem',
+                      marginBottom: '0.65rem',
+                    }}
+                  >
+                    <span className="event-date-pill">
+                      <Calendar size={14} />
+                      <span>{event.date || 'TBD'}</span>
+                    </span>
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        fontSize: '0.88rem',
+                        color: '#99f6e4',
+                        fontWeight: 500,
+                      }}
+                    >
+                      <MapPin size={15} />
+                      <span>{event.location}</span>
+                    </span>
+                  </div>
+
+                  <h3 style={{ color: '#ffffff', marginBottom: '0.5rem' }}>{event.title}</h3>
+                  <p style={{ color: 'rgba(224, 242, 241, 0.82)', fontSize: '0.96rem', margin: 0 }}>
+                    {event.description}
+                  </p>
                 </div>
-                
-                <div className="event-details">
-                  <h3>{event.title}</h3>
-                  <p className="event-location" style={{ opacity: 0.8, fontSize: '0.9rem', marginBottom: '0.5rem' }}>📍 {event.location}</p>
-                  <p>{event.description}</p>
-                </div>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Photo Gallery */}
-      <section className="section bg-white" style={{ overflow: 'hidden', paddingBottom: '2rem' }}>
+      {/* Photo Gallery Marquee */}
+      <section className="section bg-white" style={{ overflow: 'hidden' }}>
         <div className="container">
-          <div className="section-header center" style={{ marginBottom: '1.5rem' }}>
-            <h2>Our Gallery</h2>
-            <p>Moments captured from our events and programs</p>
+          <div className="section-header center" style={{ marginBottom: '1.75rem' }}>
+            <span className="section-eyebrow">In Action</span>
+            <h2>Our Photo Gallery</h2>
+            <p>Moments captured from our labs, workshops, and educational excursions — click any photo to enlarge.</p>
           </div>
         </div>
-        
-        {/* Full width marquee */}
-        {gallery && gallery.length > 0 ? (
+
+        {gallery.length > 0 ? (
           <GalleryMarquee images={gallery} />
         ) : (
-          <p className="center">No photos available.</p>
+          <p className="center text-muted">No photos available yet.</p>
         )}
 
-        <div className="container center mt-4">
-          <Link href="/gallery" className="btn btn-primary">View Full Gallery</Link>
+        <div className="container center" style={{ marginTop: '2rem' }}>
+          <Link href="/gallery" className="btn btn-primary">
+            <Camera size={16} />
+            <span>View Full Gallery ({gallery.length} Photos)</span>
+          </Link>
         </div>
       </section>
 
-      {/* Leadership Team */}
+      {/* School & Club Leadership Team */}
+      <section className="section bg-subtle">
+        <div className="container">
+          <div className="section-header center">
+            <span className="section-eyebrow">Mentorship &amp; Governance</span>
+            <h2>Our Leadership</h2>
+            <p>Meet the dedicated school leaders and patrons guiding Kpando Anglican STEM Club.</p>
+          </div>
+
+          <div className="leadership-grid">
+            {leadership.map((leader) => (
+              <article key={leader.id} className="card leader-card center">
+                <div className="leader-image-container">
+                  <Image
+                    src={leader.imageUrl}
+                    alt={leader.name}
+                    width={124}
+                    height={124}
+                    className="leader-image"
+                  />
+                </div>
+                <h3 style={{ fontSize: '1.15rem', marginBottom: '0.45rem' }}>{leader.name}</h3>
+                <div style={{ marginBottom: '0.85rem' }}>
+                  <span className="badge">{leader.role}</span>
+                </div>
+                <p
+                  className="text-muted"
+                  style={{ fontSize: '0.92rem', lineHeight: 1.6, fontStyle: 'italic', margin: 0 }}
+                >
+                  &ldquo;{leader.message}&rdquo;
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Student Leadership Showcase */}
       <section className="section bg-white">
         <div className="container">
           <div className="section-header center">
-            <h2>Our Leadership</h2>
-            <p>Meet the dedicated team behind Kpando Anglican STEM Club</p>
-          </div>
-          <div className="leadership-grid">
-            {leadership.map(leader => (
-              <div key={leader.id} className="leader-card center">
-                <div className="leader-image-container">
-                  <img src={leader.imageUrl} alt={leader.name} className="leader-image" />
-                </div>
-                <h3>{leader.name}</h3>
-                <h5 style={{ color: 'var(--primary)', marginBottom: '0.5rem' }}>{leader.role}</h5>
-                <p style={{ fontSize: '0.9rem', opacity: 0.9 }}>"{leader.message}"</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Student Leadership */}
-      <section className="section bg-light">
-        <div className="container">
-          <div className="section-header center">
+            <span className="section-eyebrow">Youth Voices</span>
             <h2>Our Student Leaders</h2>
-            <p>Meet the dynamic students leading the next generation of innovators and our school</p>
+            <p>Meet the dynamic students leading our STEM Club and serving across Kpando Anglican Basic School.</p>
           </div>
-          
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', maxWidth: '900px', margin: '0 auto' }}>
-            
+
+          <div className="student-leadership-showcase">
             {/* STEM Student Leadership */}
-            <Link href="/stem-student-leadership" style={{ display: 'block', textDecoration: 'none', color: 'inherit' }} className="card hover-scale">
-              <CardSlideshow 
-                images={db.stemStudentLeadership && db.stemStudentLeadership.length > 0 ? db.stemStudentLeadership.map((s: any) => s.imageUrl) : ['/event-placeholder.jpg']} 
-                alt="STEM Student Leadership" 
-                interval={2000}
-                style={{ width: '100%', height: '250px', borderRadius: 'var(--radius-md) var(--radius-md) 0 0' }}
-              />
-              <div style={{ padding: '1.5rem', textAlign: 'center' }}>
-                <h3 style={{ color: 'var(--primary)' }}>STEM Student Leadership</h3>
-                <p style={{ margin: '0.5rem 0 0 0', fontSize: '0.95rem' }}>Click to view the club's student leadership team!</p>
+            <Link
+              href="/stem-student-leadership"
+              className="card project-card"
+              style={{ textDecoration: 'none', color: 'inherit' }}
+            >
+              <div style={{ position: 'relative', height: '270px', width: '100%' }}>
+                <CardSlideshow
+                  images={stemSlides}
+                  alt="STEM Student Leadership"
+                  interval={2500}
+                  shuffle
+                  objectPosition="center 20%"
+                  style={{ width: '100%', height: '100%' }}
+                />
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: '0.9rem',
+                    left: '0.9rem',
+                    zIndex: 2,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.35rem',
+                    background: 'rgba(6, 28, 29, 0.8)',
+                    color: '#ccfbf1',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    padding: '0.3rem 0.8rem',
+                    borderRadius: '9999px',
+                    border: '1px solid rgba(255,255,255,0.2)',
+                  }}
+                >
+                  <Award size={14} />
+                  <span>Club Executives</span>
+                </span>
+              </div>
+              <div className="project-body center" style={{ alignItems: 'center' }}>
+                <h3 style={{ color: 'var(--primary)', marginBottom: '0.4rem' }}>STEM Student Leadership</h3>
+                <p className="text-muted" style={{ fontSize: '0.95rem', marginBottom: '1.1rem' }}>
+                  Discover the student innovators guiding our club projects, labs, and peer mentorship.
+                </p>
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontFamily: 'var(--font-heading)',
+                    fontWeight: 700,
+                    fontSize: '0.9rem',
+                    color: 'var(--primary)',
+                  }}
+                >
+                  <span>View STEM Leaders</span>
+                  <ArrowRight size={16} />
+                </span>
               </div>
             </Link>
 
             {/* General Student Leadership */}
-            <Link href="/general-student-leadership" style={{ display: 'block', textDecoration: 'none', color: 'inherit' }} className="card hover-scale">
-              <CardSlideshow 
-                images={[
-                  '/general-slide-1.jpg',
-                  '/general-slide-2.jpg',
-                  '/general-slide-3.jpg',
-                  '/general-slide-4.jpg',
-                  '/general-slide-5.jpg',
-                  '/general-slide-6.jpg',
-                  '/general-slide-7.jpg',
-                  '/general-slide-8.jpg',
-                  '/general-slide-9.jpg'
-                ].sort(() => Math.random() - 0.5)} 
-                alt="Student Leadership" 
-                interval={2000}
-                style={{ width: '100%', height: '250px', borderRadius: 'var(--radius-md) var(--radius-md) 0 0' }}
-              />
-              <div style={{ padding: '1.5rem', textAlign: 'center' }}>
-                <h3 style={{ color: 'var(--primary)' }}>Student Leadership</h3>
-                <p style={{ margin: '0.5rem 0 0 0', fontSize: '0.95rem' }}>Click to view the general student council and prefects!</p>
+            <Link
+              href="/general-student-leadership"
+              className="card project-card"
+              style={{ textDecoration: 'none', color: 'inherit' }}
+            >
+              <div style={{ position: 'relative', height: '270px', width: '100%' }}>
+                <CardSlideshow
+                  images={GENERAL_LEADERSHIP_SLIDES}
+                  alt="Student Leadership"
+                  interval={2400}
+                  shuffle
+                  objectPosition="center 20%"
+                  style={{ width: '100%', height: '100%' }}
+                />
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: '0.9rem',
+                    left: '0.9rem',
+                    zIndex: 2,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.35rem',
+                    background: 'rgba(6, 28, 29, 0.8)',
+                    color: '#fcd34d',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    padding: '0.3rem 0.8rem',
+                    borderRadius: '9999px',
+                    border: '1px solid rgba(255,255,255,0.2)',
+                  }}
+                >
+                  <Users size={14} />
+                  <span>{generalLeadersCount} School Prefects</span>
+                </span>
+              </div>
+              <div className="project-body center" style={{ alignItems: 'center' }}>
+                <h3 style={{ color: 'var(--primary)', marginBottom: '0.4rem' }}>Student Leadership</h3>
+                <p className="text-muted" style={{ fontSize: '0.95rem', marginBottom: '1.1rem' }}>
+                  Meet our full school prefect council championing excellence, discipline, and service.
+                </p>
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontFamily: 'var(--font-heading)',
+                    fontWeight: 700,
+                    fontSize: '0.9rem',
+                    color: 'var(--primary)',
+                  }}
+                >
+                  <span>Meet All Prefects</span>
+                  <ArrowRight size={16} />
+                </span>
               </div>
             </Link>
-
           </div>
         </div>
       </section>
@@ -241,21 +602,76 @@ export default async function Home() {
       {/* Testimonials */}
       <section className="section bg-light">
         <div className="container">
-          <div className="section-header center">
-            <h2>What People Say</h2>
-            <p>Testimonials from our community</p>
+          <div className="section-header-row">
+            <div>
+              <span className="section-eyebrow">Community Voices</span>
+              <h2 style={{ marginBottom: 0 }}>What People Say</h2>
+              <p>Reflections from students, parents, and members of our Kpando community.</p>
+            </div>
+            <Link href="/testimonials" className="btn btn-secondary">
+              <span>All Testimonials</span>
+              <ArrowRight size={16} />
+            </Link>
           </div>
+
           <div className="testimonials-grid">
-            {testimonials.map(t => (
-              <div key={t.id} className="card testimonial-card">
-                <p>"{t.quote}"</p>
-                <div className="testimonial-author">- {t.author}</div>
-              </div>
+            {testimonials.slice(0, 3).map((t) => (
+              <article key={t.id} className="card testimonial-card">
+                <div>
+                  <Quote
+                    size={30}
+                    style={{ color: 'var(--primary)', opacity: 0.25, marginBottom: '0.85rem' }}
+                  />
+                  <p style={{ fontSize: '0.98rem', lineHeight: 1.7, color: 'var(--foreground)' }}>
+                    &ldquo;{t.quote}&rdquo;
+                  </p>
+                </div>
+                <div className="testimonial-author">
+                  <span className="testimonial-initials">{getInitials(t.author)}</span>
+                  <div>
+                    <div style={{ fontSize: '0.95rem', lineHeight: 1.2 }}>{t.author}</div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 500 }}>
+                      Kpando STEM Community
+                    </div>
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
-      
+
+      {/* Partner / Contact CTA Section */}
+      <section className="section-compact bg-white">
+        <div className="container">
+          <div className="cta-banner">
+            <div style={{ position: 'relative', zIndex: 2, maxWidth: '680px', margin: '0 auto' }}>
+              <span className="section-eyebrow section-eyebrow-dark">Join the Movement</span>
+              <h2 style={{ color: '#ffffff', marginBottom: '0.85rem' }}>
+                Support Young Innovators in Kpando
+              </h2>
+              <p
+                style={{
+                  color: 'rgba(240, 253, 250, 0.88)',
+                  fontSize: '1.08rem',
+                  marginBottom: '2rem',
+                }}
+              >
+                Whether you&apos;re a parent, alumnus, educator, or partner organization, we welcome your collaboration in equipping our learners with modern STEM tools and opportunities.
+              </p>
+              <div className="hero-actions">
+                <Link href="/contact" className="btn btn-accent">
+                  <Mail size={17} />
+                  <span>Get in Touch</span>
+                </Link>
+                <Link href="/blog" className="btn btn-ghost-light">
+                  <span>Read Learners&apos; Blog</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

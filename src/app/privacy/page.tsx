@@ -1,159 +1,233 @@
 import Link from 'next/link';
+import PageHeader from '@/components/PageHeader';
+import { ShieldCheck, ArrowLeft } from 'lucide-react';
 
 export const metadata = {
-  title: 'Privacy Policy | Kpando Anglican STEM Club',
-  description: 'Comprehensive Privacy Policy and Data Protection standards for the Kpando Anglican STEM Club.',
+  title: 'Privacy Policy',
+  description:
+    'Comprehensive Privacy Policy and Data Protection standards for the Kpando Anglican STEM Club.',
 };
+
+const POLICY_SECTIONS = [
+  {
+    num: '1',
+    title: 'Information We Collect',
+    paragraphs: [
+      'We collect personal information that you voluntarily provide to us when you express an interest in obtaining information about us or our activities, when you participate in activities on the website, or otherwise when you contact us. The personal information that we collect depends on the context of your interactions with us and the website.',
+    ],
+    bullets: [
+      {
+        label: 'Personal Information Provided by You:',
+        text: 'We collect names, phone numbers, email addresses, mailing addresses, contact preferences, educational affiliations, and other similar information.',
+      },
+      {
+        label: 'Media and Photography:',
+        text: 'During club events, meetings, and activities, we may capture photographs and video recordings for promotional, educational, and reporting purposes.',
+      },
+      {
+        label: 'Automatically Collected Data:',
+        text: 'We automatically collect certain information when you visit, use, or navigate the website. This information does not reveal your specific identity but may include device and usage information, such as your IP address, browser and device characteristics, operating system, language preferences, and referring URLs.',
+      },
+    ],
+  },
+  {
+    num: '2',
+    title: 'How We Use Your Information',
+    paragraphs: [
+      'We use personal information collected via our website for organizational purposes in reliance on our legitimate educational interests, with your consent, and/or for compliance with our legal obligations.',
+    ],
+    bullets: [
+      {
+        label: 'To facilitate account creation and logon process:',
+        text: 'If you choose to link your account with a third-party account, we use the authorized information to facilitate sign-in.',
+      },
+      {
+        label: 'To post testimonials and leadership profiles:',
+        text: 'We publish testimonials, leadership roles, and club achievements on our website with appropriate consent.',
+      },
+      {
+        label: 'To communicate with you:',
+        text: 'We may send updates regarding club meetings, STEM project deadlines, new initiatives, and administrative information.',
+      },
+      {
+        label: 'To protect our website and improve services:',
+        text: 'We use operational diagnostics and aggregated usage insights to keep our site secure and improve user experience.',
+      },
+    ],
+  },
+  {
+    num: '3',
+    title: 'Information Sharing and Disclosure',
+    paragraphs: [
+      'We do not sell, rent, or trade your personal information. We may process or share data only under the following bases:',
+    ],
+    bullets: [
+      { label: 'Consent:', text: 'When you have given specific consent to use your personal information for a stated purpose.' },
+      { label: 'Legitimate Interests:', text: 'When reasonably necessary to achieve legitimate educational and organizational goals.' },
+      { label: 'Legal Obligations:', text: 'Where legally required to comply with applicable law, governmental requests, or court processes.' },
+      { label: 'Vital Interests:', text: 'When necessary to investigate, prevent, or address threats to the safety of any person or policy violations.' },
+    ],
+  },
+  {
+    num: '4',
+    title: 'Cookies and Web Beacons',
+    paragraphs: [
+      'We may use cookies and similar technologies to remember preferences (such as dark/light theme selection), administer our site, and improve your browsing experience.',
+    ],
+  },
+  {
+    num: '5',
+    title: 'Data Retention and Security',
+    paragraphs: [
+      'We retain personal information only for as long as necessary for the educational and administrative purposes set out in this policy, unless a longer retention period is required by law.',
+      'We implement appropriate technical and organizational safeguards designed to protect personal information we process. However, no electronic transmission over the Internet can be guaranteed to be 100% secure.',
+    ],
+  },
+  {
+    num: '6',
+    title: "Children's Privacy and Educational Data",
+    paragraphs: [
+      'Given our nature as a school-based club, we frequently interact with students and strictly adhere to regional and national educational data protection standards. We do not knowingly solicit personal data from children under 13 years of age without verifiable parental or school consent. If we learn that such data was collected without proper consent, we will promptly remove it from our records.',
+    ],
+  },
+  {
+    num: '7',
+    title: 'What Are Your Privacy Rights?',
+    paragraphs: [
+      'Depending on your location, you may have rights regarding your personal information, including requesting access, correction, restriction, or erasure of your data. To make such a request, please reach out using the contact details below.',
+    ],
+  },
+  {
+    num: '8',
+    title: 'Updates to This Policy',
+    paragraphs: [
+      'We may update this privacy policy from time to time. Any updated version will be effective as soon as it is published on this page. We encourage you to review this policy periodically.',
+    ],
+  },
+];
 
 export default function PrivacyPolicy() {
   return (
-    <div className="animate-fade-in pb-10">
-      {/* Hero Header */}
-      <section className="hero" style={{ minHeight: '30vh', padding: '4rem 0', background: 'var(--primary)', color: 'white' }}>
-        <div className="container hero-content center">
-          <h1 style={{ marginBottom: '0.2rem', color: 'white' }}>Privacy Policy</h1>
-          <p className="hero-subtitle" style={{ color: 'rgba(255, 255, 255, 0.9)' }}>
-            Comprehensive Data Protection & Privacy Guidelines
-          </p>
-        </div>
-      </section>
+    <div className="animate-fade-in">
+      <PageHeader
+        eyebrow="Data Protection"
+        title="Privacy Policy"
+        subtitle="Comprehensive data protection and student privacy guidelines for the Kpando Anglican STEM Club."
+      />
 
-      {/* Main Content */}
-      <section className="section">
-        <div className="container" style={{ maxWidth: '900px', margin: '0 auto', background: 'var(--card-bg)', padding: '3rem', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-sm)' }}>
-          
-          <div style={{ marginBottom: '2.5rem' }}>
-            <p className="lead" style={{ fontWeight: 'bold' }}>Effective Date: June 30, 2024</p>
-            <p style={{ marginTop: '1rem', lineHeight: '1.7' }}>
-              Welcome to the Kpando Anglican STEM Club ("we," "us," or "our"). We are committed to protecting your personal information and your right to privacy. This Privacy Policy governs the privacy policies and practices of our website, located at kpandoanglicanstem.org, and all associated digital platforms and services.
-            </p>
-            <p style={{ marginTop: '1rem', lineHeight: '1.7' }}>
-              Please read this privacy policy carefully as it will help you understand what we do with the information that we collect. If there are any terms in this privacy policy that you do not agree with, please discontinue use of our site and our services immediately.
-            </p>
-          </div>
+      <section className="section bg-light">
+        <div className="container" style={{ maxWidth: '880px' }}>
+          <div className="card-static" style={{ padding: '2.75rem' }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.65rem',
+                paddingBottom: '1.5rem',
+                marginBottom: '2rem',
+                borderBottom: '1px solid var(--border)',
+              }}
+            >
+              <ShieldCheck size={22} style={{ color: 'var(--primary)' }} />
+              <span style={{ fontWeight: 700, fontFamily: 'var(--font-heading)' }}>
+                Effective Date: June 30, 2024
+              </span>
+            </div>
 
-          <div style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ color: 'var(--primary)', borderBottom: '2px solid var(--gray-200)', paddingBottom: '0.5rem', marginBottom: '1.5rem', fontSize: '1.5rem' }}>
-              1. Information We Collect
-            </h2>
-            <p style={{ lineHeight: '1.7' }}>
-              We collect personal information that you voluntarily provide to us when you express an interest in obtaining information about us or our activities, when you participate in activities on the website, or otherwise when you contact us. The personal information that we collect depends on the context of your interactions with us and the website.
+            <p style={{ lineHeight: 1.8, marginBottom: '2rem', color: 'var(--foreground)' }}>
+              Welcome to the Kpando Anglican STEM Club (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;). We are committed to protecting your personal information and your right to privacy. This Privacy Policy governs the practices of our website and associated digital platforms.
             </p>
-            <ul style={{ paddingLeft: '1.5rem', marginTop: '1rem', lineHeight: '1.7' }}>
-              <li style={{ marginBottom: '0.5rem' }}><strong>Personal Information Provided by You:</strong> We collect names, phone numbers, email addresses, mailing addresses, contact preferences, educational affiliations, and other similar information.</li>
-              <li style={{ marginBottom: '0.5rem' }}><strong>Media and Photography:</strong> During club events, meetings, and activities, we may capture photographs and video recordings for promotional, educational, and reporting purposes.</li>
-              <li style={{ marginBottom: '0.5rem' }}><strong>Automatically Collected Data:</strong> We automatically collect certain information when you visit, use, or navigate the website. This information does not reveal your specific identity (like your name or contact information) but may include device and usage information, such as your IP address, browser and device characteristics, operating system, language preferences, referring URLs, device name, country, location, and information about how and when you use our website.</li>
-            </ul>
-          </div>
 
-          <div style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ color: 'var(--primary)', borderBottom: '2px solid var(--gray-200)', paddingBottom: '0.5rem', marginBottom: '1.5rem', fontSize: '1.5rem' }}>
-              2. How We Use Your Information
-            </h2>
-            <p style={{ lineHeight: '1.7' }}>
-              We use personal information collected via our website for a variety of organizational purposes described below. We process your personal information for these purposes in reliance on our legitimate educational interests, in order to enter into or perform a contract with you, with your consent, and/or for compliance with our legal obligations.
-            </p>
-            <ul style={{ paddingLeft: '1.5rem', marginTop: '1rem', lineHeight: '1.7' }}>
-              <li style={{ marginBottom: '0.5rem' }}><strong>To facilitate account creation and logon process:</strong> If you choose to link your account with us to a third-party account (such as your Google account), we use the information you allowed us to collect from those third parties to facilitate account creation.</li>
-              <li style={{ marginBottom: '0.5rem' }}><strong>To post testimonials and leadership profiles:</strong> We post testimonials, leadership roles, and club achievements on our website that may contain personal information. Prior to posting a profile or testimonial, we will obtain your consent to use your name, role, and the content of the testimonial.</li>
-              <li style={{ marginBottom: '0.5rem' }}><strong>To communicate with you:</strong> We may use your information to send you updates regarding club meetings, STEM project deadlines, new initiatives, and administrative information.</li>
-              <li style={{ marginBottom: '0.5rem' }}><strong>To protect our website:</strong> We may use your information as part of our efforts to keep our website safe and secure (for example, for fraud monitoring and prevention).</li>
-              <li style={{ marginBottom: '0.5rem' }}><strong>To analyze usage and improve services:</strong> We may use data analytics to understand how users interact with our site to improve user experience, site functionality, and club offerings.</li>
-            </ul>
-          </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '2.25rem' }}>
+              {POLICY_SECTIONS.map((sec) => (
+                <section key={sec.num}>
+                  <h2
+                    style={{
+                      color: 'var(--primary)',
+                      fontSize: '1.35rem',
+                      paddingBottom: '0.55rem',
+                      marginBottom: '1rem',
+                      borderBottom: '1.5px solid var(--border)',
+                    }}
+                  >
+                    {sec.num}. {sec.title}
+                  </h2>
+                  {sec.paragraphs.map((p, i) => (
+                    <p
+                      key={i}
+                      className="text-muted"
+                      style={{ lineHeight: 1.8, marginBottom: i < sec.paragraphs.length - 1 ? '0.9rem' : 0 }}
+                    >
+                      {p}
+                    </p>
+                  ))}
+                  {sec.bullets && (
+                    <ul
+                      style={{
+                        paddingLeft: '1.35rem',
+                        marginTop: '0.9rem',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '0.6rem',
+                        lineHeight: 1.75,
+                        color: 'var(--text-muted)',
+                      }}
+                    >
+                      {sec.bullets.map((b) => (
+                        <li key={b.label}>
+                          <strong style={{ color: 'var(--foreground)' }}>{b.label}</strong> {b.text}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
 
-          <div style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ color: 'var(--primary)', borderBottom: '2px solid var(--gray-200)', paddingBottom: '0.5rem', marginBottom: '1.5rem', fontSize: '1.5rem' }}>
-              3. Information Sharing and Disclosure
-            </h2>
-            <p style={{ lineHeight: '1.7' }}>
-              We do not sell, rent, or trade your personal information. We may process or share your data that we hold based on the following legal basis:
-            </p>
-            <ul style={{ paddingLeft: '1.5rem', marginTop: '1rem', lineHeight: '1.7' }}>
-              <li style={{ marginBottom: '0.5rem' }}><strong>Consent:</strong> We may process your data if you have given us specific consent to use your personal information for a specific purpose.</li>
-              <li style={{ marginBottom: '0.5rem' }}><strong>Legitimate Interests:</strong> We may process your data when it is reasonably necessary to achieve our legitimate educational and organizational interests.</li>
-              <li style={{ marginBottom: '0.5rem' }}><strong>Legal Obligations:</strong> We may disclose your information where we are legally required to do so in order to comply with applicable law, governmental requests, a judicial proceeding, court order, or legal process.</li>
-              <li style={{ marginBottom: '0.5rem' }}><strong>Vital Interests:</strong> We may disclose your information where we believe it is necessary to investigate, prevent, or take action regarding potential violations of our policies, suspected fraud, situations involving potential threats to the safety of any person and illegal activities.</li>
-            </ul>
-          </div>
+              <section>
+                <h2
+                  style={{
+                    color: 'var(--primary)',
+                    fontSize: '1.35rem',
+                    paddingBottom: '0.55rem',
+                    marginBottom: '1rem',
+                    borderBottom: '1.5px solid var(--border)',
+                  }}
+                >
+                  9. Contact Us
+                </h2>
+                <p className="text-muted" style={{ lineHeight: 1.8, marginBottom: '1rem' }}>
+                  If you have questions or comments about this policy, please email{' '}
+                  <a href="mailto:info@kpandoanglicanstem.org" style={{ color: 'var(--primary)', fontWeight: 600 }}>
+                    info@kpandoanglicanstem.org
+                  </a>{' '}
+                  or write to:
+                </p>
+                <div
+                  style={{
+                    padding: '1.15rem 1.4rem',
+                    background: 'var(--surface-subtle)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 'var(--radius-md)',
+                    display: 'inline-block',
+                    lineHeight: 1.7,
+                  }}
+                >
+                  <strong>Kpando Anglican STEM Club</strong>
+                  <br />
+                  Kpando Anglican Junior High School
+                  <br />
+                  Volta Region, Ghana
+                </div>
+              </section>
+            </div>
 
-          <div style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ color: 'var(--primary)', borderBottom: '2px solid var(--gray-200)', paddingBottom: '0.5rem', marginBottom: '1.5rem', fontSize: '1.5rem' }}>
-              4. Cookies and Web Beacons
-            </h2>
-            <p style={{ lineHeight: '1.7' }}>
-              We may use cookies and similar tracking technologies (like web beacons and pixels) to access or store information. Specific information about how we use such technologies and how you can refuse certain cookies is set out in our Cookie Notice. Generally, we use cookies to operate and administer our site, gather analytics, and improve your browsing experience.
-            </p>
-          </div>
-
-          <div style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ color: 'var(--primary)', borderBottom: '2px solid var(--gray-200)', paddingBottom: '0.5rem', marginBottom: '1.5rem', fontSize: '1.5rem' }}>
-              5. Data Retention and Security
-            </h2>
-            <p style={{ lineHeight: '1.7' }}>
-              We will only keep your personal information for as long as it is necessary for the purposes set out in this privacy policy, unless a longer retention period is required or permitted by law (such as tax, accounting, or other legal requirements). When we have no ongoing legitimate organizational need to process your personal information, we will either delete or anonymize such information.
-            </p>
-            <p style={{ marginTop: '1rem', lineHeight: '1.7' }}>
-              We have implemented appropriate technical and organizational security measures designed to protect the security of any personal information we process. However, despite our safeguards and efforts to secure your information, no electronic transmission over the Internet or information storage technology can be guaranteed to be 100% secure.
-            </p>
-          </div>
-
-          <div style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ color: 'var(--primary)', borderBottom: '2px solid var(--gray-200)', paddingBottom: '0.5rem', marginBottom: '1.5rem', fontSize: '1.5rem' }}>
-              6. Children's Privacy and Educational Data
-            </h2>
-            <p style={{ lineHeight: '1.7' }}>
-              Given our nature as a school-based club, we frequently interact with students. We strictly adhere to all regional and national educational data protection standards. We do not knowingly solicit data from or market to children under 13 years of age without explicit parental consent. By participating in the club, you represent that you have received appropriate permissions from your school or legal guardians. If we learn that personal information from users less than 13 years of age has been collected without verifiable parental consent, we will deactivate the account and take reasonable measures to promptly delete such data from our records.
-            </p>
-          </div>
-
-          <div style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ color: 'var(--primary)', borderBottom: '2px solid var(--gray-200)', paddingBottom: '0.5rem', marginBottom: '1.5rem', fontSize: '1.5rem' }}>
-              7. What Are Your Privacy Rights?
-            </h2>
-            <p style={{ lineHeight: '1.7' }}>
-              Depending on your location, you may have certain rights regarding your personal information, such as the right to:
-            </p>
-            <ul style={{ paddingLeft: '1.5rem', marginTop: '1rem', lineHeight: '1.7' }}>
-              <li style={{ marginBottom: '0.5rem' }}>Request access and obtain a copy of your personal information.</li>
-              <li style={{ marginBottom: '0.5rem' }}>Request rectification or erasure of your personal data.</li>
-              <li style={{ marginBottom: '0.5rem' }}>Restrict the processing of your personal information.</li>
-              <li style={{ marginBottom: '0.5rem' }}>If applicable, object to the processing of your data.</li>
-            </ul>
-            <p style={{ marginTop: '1rem', lineHeight: '1.7' }}>
-              To make such a request, please use the contact details provided below. We will consider and act upon any request in accordance with applicable data protection laws.
-            </p>
-          </div>
-
-          <div style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ color: 'var(--primary)', borderBottom: '2px solid var(--gray-200)', paddingBottom: '0.5rem', marginBottom: '1.5rem', fontSize: '1.5rem' }}>
-              8. Updates to This Policy
-            </h2>
-            <p style={{ lineHeight: '1.7' }}>
-              We may update this privacy policy from time to time. The updated version will be indicated by an updated "Revised" date and the updated version will be effective as soon as it is accessible. If we make material changes to this privacy policy, we may notify you either by prominently posting a notice of such changes or by directly sending you a notification. We encourage you to review this privacy policy frequently to be informed of how we are protecting your information.
-            </p>
-          </div>
-
-          <div style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ color: 'var(--primary)', borderBottom: '2px solid var(--gray-200)', paddingBottom: '0.5rem', marginBottom: '1.5rem', fontSize: '1.5rem' }}>
-              9. Contact Us
-            </h2>
-            <p style={{ lineHeight: '1.7' }}>
-              If you have questions or comments about this policy, you may email us at <strong>info@kpandoanglicanstem.org</strong> or by post to:
-            </p>
-            <div style={{ marginTop: '1rem', padding: '1rem', background: 'var(--gray-100)', borderRadius: 'var(--radius-md)', display: 'inline-block' }}>
-              <strong>Kpando Anglican STEM Club</strong><br />
-              Kpando Anglican Junior High School<br />
-              Volta Region, Ghana
+            <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid var(--border)', textAlign: 'center' }}>
+              <Link href="/" className="btn btn-primary">
+                <ArrowLeft size={16} />
+                <span>Return to Home</span>
+              </Link>
             </div>
           </div>
-
-          <div style={{ marginTop: '4rem', textAlign: 'center' }}>
-            <Link href="/" className="btn btn-primary" style={{ padding: '0.75rem 2rem', fontSize: '1.1rem' }}>
-              Return to Home
-            </Link>
-          </div>
-
         </div>
       </section>
     </div>

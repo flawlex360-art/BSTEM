@@ -1,29 +1,33 @@
 import { getDb } from '@/lib/db';
+import PageHeader from '@/components/PageHeader';
 import GalleryGrid from '@/components/GalleryGrid';
+
+export const metadata = {
+  title: 'Photo Gallery',
+  description:
+    'Browse photos from hands-on STEM labs, workshops, projects, and educational excursions of Kpando Anglican STEM Club.',
+};
 
 export default async function GalleryPage() {
   const db = getDb();
   const gallery = db.gallery || [];
 
   return (
-    <div className="animate-fade-in pb-10">
-      {/* Header Section */}
-      <section className="bg-primary text-white" style={{ padding: '4rem 0', textAlign: 'center' }}>
-        <div className="container">
-          <h1 style={{ color: 'white', marginBottom: '1rem' }}>Photo Gallery</h1>
-          <p style={{ opacity: 0.9, maxWidth: '600px', margin: '0 auto' }}>
-            A glimpse into the hands-on STEM activities, projects, and educational excursions of the Kpando Anglican STEM Club. Click any image to enlarge.
-          </p>
-        </div>
-      </section>
+    <div className="animate-fade-in">
+      <PageHeader
+        eyebrow={`${gallery.length} Captured Moments`}
+        title="Photo Gallery"
+        subtitle="A glimpse into the hands-on STEM activities, projects, and educational excursions of the Kpando Anglican STEM Club. Click any photo to enlarge."
+      />
 
-      {/* Gallery Grid Section */}
       <section className="section bg-light">
         <div className="container">
-          {gallery && gallery.length > 0 ? (
-            <GalleryGrid images={gallery} />
+          {gallery.length > 0 ? (
+            <GalleryGrid images={gallery} enableFilters />
           ) : (
-            <p className="center">No photos available in the gallery.</p>
+            <div className="card-static center" style={{ maxWidth: '480px', margin: '0 auto' }}>
+              <p className="text-muted">No photos available in the gallery yet.</p>
+            </div>
           )}
         </div>
       </section>

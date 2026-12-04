@@ -51,10 +51,12 @@ export interface Event {
 export interface BlogPost {
   id: string;
   title: string;
-  excerpt: string;
+  author?: string;
+  excerpt?: string;
   content: string;
   date: string;
-  imageUrl: string;
+  imageUrl?: string;
+  imageUrls?: string[];
 }
 
 export interface Testimonial {

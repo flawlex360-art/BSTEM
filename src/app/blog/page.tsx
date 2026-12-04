@@ -1,43 +1,121 @@
-import fs from 'fs';
-import path from 'path';
 import Link from 'next/link';
-import BlogSlideshow from '@/components/BlogSlideshow';
+import { getDb } from '@/lib/db';
+import PageHeader from '@/components/PageHeader';
+import { Calendar, User, ArrowRight, BookOpen } from 'lucide-react';
+
+export const metadata = {
+  title: "Learners' Blog",
+  description:
+    'Stories, poems, robotics journeys, and STEM reflections written by learners of Kpando Anglican STEM Club.',
+};
+
+function makeExcerpt(content: string, maxLen = 135): string {
+  const clean = content.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  return `${clean.slice(0, maxLen).trimEnd()}...`;
+}
 
 export default async function BlogPage() {
-  const dataPath = path.join(process.cwd(), 'data.json');
-  const fileContents = fs.readFileSync(dataPath, 'utf8');
-  const db = JSON.parse(fileContents);
+  const db = getDb();
   const blogPosts = db.blogPosts || [];
 
   return (
     <div className="animate-fade-in">
-      <div className="hero" style={{ minHeight: '40vh', backgroundImage: 'url(/blog-banner.jpg)' }}>
-        <div className="hero-overlay"></div>
-        <div className="container hero-content">
-          <h1>Learners' Blog</h1>
-          <p className="hero-subtitle">Stories, projects, and experiences from our brilliant students.</p>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="Student Voices & Stories"
+        title="Learners' Blog"
+        subtitle="Creative reflections, project logs, and inspiring experiences written by our brilliant young innovators."
+        backgroundImage="/blog-banner.jpg"
+      />
 
-      <section className="section bg-white">
-        <div className="container" style={{ maxWidth: '1200px' }}>
+      <section className="section bg-light">
+        <div className="container">
           {blogPosts.length === 0 ? (
-            <div className="center" style={{ padding: '4rem 0', opacity: 0.7 }}>
+            <div className="card-static center" style={{ maxWidth: '520px', margin: '0 auto', padding: '3.5rem 2rem' }}>
+              <div className="icon-badge" style={{ margin: '0 auto 1rem' }}>
+                <BookOpen size={24} />
+              </div>
               <h3>Coming Soon!</h3>
-              <p>Check back later to read amazing stories and projects from our STEM club learners.</p>
+              <p className="text-muted">
+                Check back later to read amazing stories and projects from our STEM club learners.
+              </p>
             </div>
           ) : (
             <div className="blog-grid">
-              {blogPosts.map((post: any) => {
+              {blogPosts.map((post) => {
                 const coverImage = post.imageUrls?.[0] || post.imageUrl || '/default-about.jpg';
+                const excerpt = post.excerpt || makeExcerpt(post.content);
+
                 return (
-                  <Link href={`/blog/${post.id}`} key={post.id} className="card hover-scale" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', textDecoration: 'none', color: 'inherit' }}>
-                    <img src={coverImage} alt={post.author} className="author-avatar" />
-                    <h3 style={{ margin: '0.5rem 0', lineHeight: 1.3 }}>{post.title}</h3>
-                    <div style={{ color: 'var(--primary)', fontWeight: 'bold', fontSize: '0.9rem' }}>By {post.author}</div>
-                    {post.date && <div style={{ fontSize: '0.8rem', opacity: 0.7, marginTop: '0.25rem' }}>{post.date}</div>}
-                    <div style={{ marginTop: '1rem', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-                      Click to read full post...
+                  <Link
+                    href={`/blog/${post.id}`}
+                    key={post.id}
+                    className="card project-card"
+                    style={{ textDecoration: 'none', color: 'inherit' }}
+                  >
+                    <div className="project-media" style={{ height: '235px' }}>
+                      <img src={coverImage} alt={post.title} className="project-image" />
+                      {post.date && (
+                        <span
+                          style={{
+                            position: 'absolute',
+                            top: '0.85rem',
+                            left: '0.85rem',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.35rem',
+                            background: 'rgba(6, 28, 29, 0.8)',
+                            color: '#ccfbf1',
+                            fontSize: '0.78rem',
+                            fontWeight: 700,
+                            padding: '0.28rem 0.75rem',
+                            borderRadius: '9999px',
+                          }}
+                        >
+                          <Calendar size={13} />
+                          <span>{post.date}</span>
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="project-body">
+                      {post.author && (
+                        <div
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.4rem',
+                            fontSize: '0.84rem',
+                            fontWeight: 600,
+                            color: 'var(--primary)',
+                            marginBottom: '0.5rem',
+                          }}
+                        >
+                          <User size={14} />
+                          <span>{post.author}</span>
+                        </div>
+                      )}
+
+                      <h3 style={{ marginBottom: '0.6rem', lineHeight: 1.3 }}>{post.title}</h3>
+                      <p className="text-muted" style={{ fontSize: '0.95rem', lineHeight: 1.65, flex: 1 }}>
+                        {excerpt}
+                      </p>
+
+                      <div
+                        style={{
+                          marginTop: '1.25rem',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.4rem',
+                          fontFamily: 'var(--font-heading)',
+                          fontWeight: 700,
+                          fontSize: '0.9rem',
+                          color: 'var(--primary)',
+                        }}
+                      >
+                        <span>Read Full Story</span>
+                        <ArrowRight size={15} />
+                      </div>
                     </div>
                   </Link>
                 );
